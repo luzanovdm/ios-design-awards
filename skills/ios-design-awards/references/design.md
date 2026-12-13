@@ -1,40 +1,40 @@
-# Дизайн-план и арт-дирекция
+# Design plan and art direction
 
-Сделай видимым будущий результат до написания кода приложения. Используй предыдущий аудит как карту проблем. Для каждого S/F и дополнительных наблюдений запиши решение «сохранить предложение / переосмыслить / объединить / отклонить / проверить», причину, затронутые состояния и ссылку на итоговый макет.
+Show the proposed experience before changing application code. Use the audit as an inventory of problems. For every S-ID, F-ID, and additional observation, record whether to keep, rethink, combine, reject, or investigate the proposal. Give the reason, affected states, and final mockup link.
 
-## 1. Сначала сформулируй замысел
+## 1. Define the intent
 
-В одном абзаце опиши идеальный опыт и покажи его на главном действии. Выдели узнаваемые формы, объекты, язык и поведение. Что сохранить, усилить, убрать? Как будет выглядеть фирменное взаимодействие при первом знакомстве и сотом повторе? Что останется при Reduce Motion? Сохраняй визуальную идентичность между платформами, выбирай привычную для iOS навигацию, жесты и поведение ввода.
+Describe the ideal experience in one paragraph and demonstrate it through the primary action. Identify distinctive forms, objects, language, and behavior. What should stay, improve, or disappear? How does the signature interaction feel on the first and hundredth use? What survives Reduce Motion? Preserve visual identity across platforms while using familiar iOS navigation, gestures, and input behavior.
 
-Для каждой существенной проблемы сравни три пути по одним критериям — ясность, выразительность, нагрузка, доступность, согласованность и реализуемость.
+Explore three approaches to each substantial problem. Judge them by clarity, visual impact, cognitive load, accessibility, consistency, and feasibility.
 
-- A. Минимальное вмешательство с точной работой над существующим элементом.
-- B. Новая композиция и группировка с теми же возможностями.
-- C. Оригинальное взаимодействие, естественное именно для этого продукта.
+- A. Refine an existing element with minimal intervention.
+- B. Recompose the screen and regroup the same capabilities.
+- C. Design an original interaction that belongs to this product.
 
-Визуализируй спорные альтернативы, выбери сильнейшую и объясни компромисс. До добавления подписи, кнопки, фона или разделителя попробуй изменить порядок, масштаб, ритм, выравнивание, текст, момент раскрытия или поведение существующего элемента. Не прячь нужное действие и не удаляй полезное содержимое ради чистого кадра.
+Visualize disputed alternatives, select the strongest, and explain the trade-off. Before adding a label, button, background, or divider, explore order, scale, rhythm, alignment, wording, timing, and existing controls. Retain essential content and discoverable actions.
 
-## 2. Проектируй одновременно экран и его детали
+## 2. Design the screen and its details together
 
-- Установи первую точку внимания, маршрут взгляда, смысловые группы, ритм и границы прокрутки. Если две яркие поверхности спорят, попробуй объединить их в одну сцену с разными зонами действия. Не превращай интерфейс в ряд равноценных карточек.
-- Разбери каждый компонент вплоть до формы, базовой линии, оптической плотности, иконки, кропа фото, чисел, контраста, материала, света, края, тени и состояний нажатия. Перестановка старых компонентов сама по себе редко решает задачу. Покажи детали в масштабе и на целом экране.
-- Проверь, нужна ли линия для чтения группы. Сохраняй полезные внутренние границы. Лишняя полоса под плавающим действием может скрыть дефект наложения ценой обрыва прокрутки. Покажи середину, конец списка и открытую клавиатуру.
-- Варианты данных бери из контрактов. Если объект бывает с фотографией, проработай сам снимок, загрузку, ошибку, отсутствие и редактирование. Для большой группы проверь фактический предел, поиск, совпадающие имена, права и доступ к полному составу. Для чисел сохраняй точность, единицы, период и значение. Не подменяй контент удобными короткими примерами.
-- Для движения опиши триггер, связь объекта до и после, фазы, длительность или пружину, жест, прерывание, возврат, сохранение фокуса, отклик и доступную альтернативу. Покажи сложный переход в рабочем локальном прототипе или последовательности кадров.
-- Сопоставь спецификацию с токенами и компонентами проекта. Различай композицию экрана, общий дефект компонента, новый вариант API и изменение продукта. Укажи других потребителей, совместимость и решения, действительно требующие владельца.
+- Establish the first focal point, reading path, groups, rhythm, and scroll boundaries. When two bold surfaces compete, try one scene with distinct hit areas. Give different kinds of content different visual weight.
+- Refine each component's shape, baseline, optical density, icons, photo crop, numbers, contrast, materials, lighting, edges, shadows, and pressed states. Inspect the details at native size and within the full composition. Moving unchanged blocks may leave the actual defect intact.
+- Decide whether a divider aids scanning within a group. Preserve useful internal boundaries. A blank strip behind a floating action can solve overlap while making content end abruptly. Show mid-scroll, the final row, and the keyboard open.
+- Derive variations from product contracts. If an object can have a photo, design the image, loading, failure, absence, and editing states. For large groups, check the actual limit, search, duplicate names, permissions, and access to the full list. Preserve numerical accuracy, units, dates, and meaning. Use realistic long content.
+- For motion, specify trigger, object continuity, phases, duration or spring, gestures, interruption, return, focus, feedback, and accessible alternatives. Demonstrate complex transitions with a working local prototype or storyboard.
+- Map the proposal to tokens and shared components. Distinguish screen composition, a component defect, an API extension, and a product decision. Identify other consumers, compatibility needs, and decisions that genuinely require the owner.
 
-## 3. Изготовь макеты и пересмотри их
+## 3. Make the mockups and review them again
 
-Подготовь локальную галерею полноразмерных макетов в реальных пропорциях устройства. Для каждого изменяемого состояния покажи исходник и конечную цель рядом в одном масштабе, а для спорных решений — ещё и отвергнутый вариант с понятной маркировкой. Подойдут детальные HTML/CSS, SVG или другие точно воспроизводимые материалы. Используй настоящие ассеты проекта, шрифты, правдоподобные данные, safe areas и системные поверхности. Не подменяй свёрстанный экран скриншотом с наклейками, рекламным рендером или схемой. Отметь отсутствующие исходники. Укажи отдельный адрес или файл конечного кадра, размеры в pt и масштаб. Покажи движение и доступные состояния на том же уровне качества.
+Create a local gallery of full-screen mockups in real device proportions. For each changed state, show the original and final target side by side at equal scale. Label rejected alternatives clearly. Use detailed HTML/CSS, SVG, or another reproducible format. Use project assets, fonts, credible data, safe areas, and system surfaces. Avoid screenshot collages, promotional renders, and wireframes as final targets. Flag missing originals. Give the final frame a separate file or address, dimensions in points, and scale. Develop motion and accessibility states to the same standard.
 
-После первого прохода заново открой **все** отрендеренные макеты рядом с исходниками как строгий арт-директор. Сначала посмотри на экран целиком без аннотаций, затем на детали в исходном размере. Что было понятно за три секунды и что стало понятнее? Что потеряло индивидуальность? Появились ли конкуренция акцентов, шум, лишние контейнеры, декоративная имитация нативности, пустые полосы, обрезка или неверные данные? Что можно вычесть? Попробуй крайние данные. Проверь соседние состояния как последовательность.
+After the first pass, reopen **every rendered mockup** beside its original as a critical art director. Look at the entire screen without annotations, then inspect details at native size. What was clear in three seconds? What improved or lost character? Look for competing accents, clutter, extra containers, superficial imitation of native styling, blank strips, clipping, and incorrect data. What else can go? Try boundary values and examine adjacent states as a sequence.
 
-Если новая версия слабее, переработай сам макет или верни лучшую часть исходника. Обнови прототип, спецификацию и ссылки вместе. Повтори просмотр. Зафиксируй конкретные изменения после критики. Для позднее добавленных разделов проведи тот же цикл с начала.
+If a revision is weaker, improve the actual design or restore the strongest part of the original. Update prototype, specification, and links together. Review again and record what changed. Give any late additions the same full treatment.
 
-## 4. Передай визуально проверяемый план
+## 4. Hand off a verifiable plan
 
-В design-plan/ сделай единый индекс с относительными ссылками на направление, правила системы и движения, разбор аудита, галерею, прототип, план внедрения, открытые решения и реестр приёмки. Используй имеющуюся структуру проекта.
+Create one index in design-plan/ with relative links to the direction, system and motion rules, audit decisions, gallery, prototype, roadmap, open questions, and acceptance inventory. Respect existing project structure.
 
-Для каждого состояния зафиксируй задачу и путь, данные и права, что сохранить, исходник, единственный текущий целевой кадр и версию, изменения по сравнению с исходником, композицию и параметры компонентов, тексты, поведение и возврат, недопустимые упрощения, отдельные визуальные и функциональные критерии. Отмечай статус предложения и выбор владельца по фактам. Для полной реализации подготовь список ожидаемых изменений по каждому ID по формату [transfer.md](transfer.md). Задачи свяжи с кадрами, контрактами, зависимостями и проверками.
+For each state, document the task, steps, data, permissions, elements to preserve, original, one current target and revision, changes, layout and component parameters, copy, behavior, return path, unacceptable shortcuts, and separate visual and functional criteria. Distinguish proposals from owner decisions. Prepare the expected changes per ID using [transfer.md](transfer.md). Link tasks to frames, contracts, dependencies, and checks.
 
-В финале покажи пять главных решений, сильные сравнения, фирменное взаимодействие, что изменилось после самокритики, порядок работ и только реальные развилки для владельца.
+Report five key decisions, the strongest comparisons, the signature interaction, changes after critique, rollout order, and genuine decisions for the owner.

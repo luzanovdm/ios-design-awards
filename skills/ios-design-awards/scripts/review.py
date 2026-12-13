@@ -9,8 +9,8 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
-LABEL = dict(match="Совпало", code="Нужен кадр", diff="Расхождение",
-             decision="Нужно решение", exception="Отклонение", open="Не проверено")
+LABEL = dict(match="Matched", code="Screenshot needed", diff="Mismatch",
+             decision="Decision needed", exception="Exception", open="Unverified")
 
 
 def require(condition, message):
@@ -21,7 +21,7 @@ def require(condition, message):
 def unique(pairs):
     result = {}
     for key, value in pairs:
-        require(key not in result, f"Повтор ключа {key}")
+        require(key not in result, f"Duplicate key {key}")
         result[key] = value
     return result
 
@@ -42,7 +42,7 @@ def existing(base, value):
     if not value:
         return None
     require(isinstance(value, str) and not Path(value).is_absolute(),
-            f"Нужен относительный путь {value!r}")
+            f"Expected a relative path, got {value!r}")
     path = (base / value).resolve()
     return path if path.is_file() and path.stat().st_size else None
 
@@ -63,7 +63,7 @@ def png(path):
 
 def frame(title, path, size, out, overlay=None):
     if not size:
-        return f"<figure><figcaption>{title}</figcaption>Нет PNG</figure>"
+        return f"<figure><figcaption>{title}</figcaption>Missing PNG</figure>"
     url = link(path, out)
     layer = (f'<img class="overlay" loading="lazy" src="{link(overlay, out)}" alt="">' if overlay else "")
     return (f'<figure><figcaption>{title} · {size[0]} × {size[1]}</figcaption>'
@@ -73,59 +73,59 @@ def frame(title, path, size, out, overlay=None):
 def render(args):
     scope, review = read(args.scope), read(args.review)
     require(isinstance(scope, list) and scope and isinstance(review, dict),
-            "Ожидаются непустой массив целей и словарь результатов")
-    require(args.build.strip(), "Не указана сборка")
+            "Expected a nonempty array of targets and an object of review results")
+    require(args.build.strip(), "Missing build ID")
     ids, originals, seen_frames = set(), set(), Counter()
     for state in scope:
         key = state["id"]
-        require(isinstance(key, str) and key.strip() and key not in ids, f"Неверный или повторный ID {key}")
+        require(isinstance(key, str) and key.strip() and key not in ids, f"Invalid or duplicate ID {key}")
         ids.add(key)
         originals.update(existing(args.scope.parent, state.get(k)) for k in ("before", "target"))
-        require(isinstance(state["checks"], dict) and state["checks"], f"{key} без критериев")
+        require(isinstance(state["checks"], dict) and state["checks"], f"{key} has no checks")
         actual = existing(args.review.parent, review.get(key, {}).get("actual"))
         if actual:
             seen_frames[actual] += 1
-    require(not (review.keys() - ids), f"Неизвестные ID {sorted(review.keys() - ids)}")
+    require(not (review.keys() - ids), f"Unknown IDs {sorted(review.keys() - ids)}")
     cards, states, decisions = [], Counter(), Counter()
     for state in scope:
         key = state["id"]
         result = review.get(key, {})
         answers = result.get("checks", {})
         require(isinstance(answers, dict) and not (answers.keys() - state["checks"].keys()),
-                f"{key} содержит неизвестные проверки")
+                f"{key} contains unknown checks")
         before, target = [existing(args.scope.parent, state.get(k)) for k in ("before", "target")]
         actual = existing(args.review.parent, result.get("actual"))
         bs, ts, ac = map(png, (before, target, actual))
         issues = []
         if not ts:
-            issues.append("Нет целевого PNG")
+            issues.append("Missing target PNG")
         if not ac:
-            issues.append("Нет снимка приложения")
+            issues.append("Missing app screenshot")
         if result and result.get("build") != args.build:
-            issues.append("Сборка отличается или не указана")
+            issues.append("Build ID differs or is missing")
         if actual and (actual in originals or seen_frames[actual] > 1):
-            issues.append("Повторно использован файл снимка")
+            issues.append("Reused screenshot file")
         comparable = ts and ac and abs(ts[0] * ac[1] - ac[0] * ts[1]) <= max(ac[0], ts[0])
         if ts and ac and not comparable:
-            issues.append("Разные пропорции кадра")
+            issues.append("Image aspect ratios differ")
         rows, flags = [], set()
         for cid, spec in state["checks"].items():
             title = spec if isinstance(spec, str) else spec["text"]
-            require(isinstance(title, str) and title.strip(), f"{key}/{cid} без описания")
+            require(isinstance(title, str) and title.strip(), f"{key}/{cid} has no description")
             item = answers.get(cid, {})
             status = item.get("status", "open")
-            require(status in LABEL, f"{key}/{cid} неизвестный статус {status}")
+            require(status in LABEL, f"{key}/{cid} has unknown status {status}")
             proof = existing(args.review.parent, item.get("proof"))
             note = item.get("note", "").strip()
             missing = []
             if status in ("match", "exception"):
                 if not note:
-                    missing.append("нет наблюдения")
+                    missing.append("missing observation")
                 if (isinstance(spec, dict) and spec.get("evidence") or item.get("proof")) and not proof:
-                    missing.append("нет подтверждения")
+                    missing.append("missing evidence")
                 if issues or missing:
                     status = "open"
-            proof_link = f'<a href="{link(proof,args.out)}">Свидетельство</a>' if proof else ""
+            proof_link = f'<a href="{link(proof,args.out)}">Evidence</a>' if proof else ""
             flags.add(status)
             decisions[status] += 1
             rows.append(f'<li><b>{LABEL[status]}</b> · {esc(cid)} · {esc(title)}'
@@ -133,33 +133,33 @@ def render(args):
         category = "match" if flags == {"match"} else (
             "exception" if flags <= {"match", "exception"} else "open")
         states[category] += 1
-        images = (frame("До", before, bs, args.out) + frame("Цель", target, ts, args.out, actual if comparable else None)
-                  + frame("Приложение", actual, ac, args.out))
+        images = (frame("Before", before, bs, args.out) + frame("Target", target, ts, args.out, actual if comparable else None)
+                  + frame("App", actual, ac, args.out))
         control = ""
         if comparable:
-            control = ('<label>Наложить приложение на цель '
+            control = ('<label>Overlay app screenshot on target '
                        '<input type="range" min="0" max="100" value="0" '
                        'oninput="this.closest(\'article\').style.setProperty(\'--alpha\',this.value/100)"></label>')
         cards.append(f'<article class="{category}"><h2>{esc(key)} · {esc(state["name"])}</h2>'
-                     f'<p>Сборка {esc(result.get("build", "—"))} · {" · ".join(issues)}</p>'
+                     f'<p>Build {esc(result.get("build", "—"))} · {" · ".join(issues)}</p>'
                      f'{control}<section>{images}</section><ul>{"".join(rows)}</ul></article>')
-    summary = (f'Состояния — совпало {states["match"]}/{len(scope)}, '
-               f'с отклонениями {states["exception"]}, открыто {states["open"]}. '
-               f'Решения — совпало {decisions["match"]}/{sum(decisions.values())}.')
+    summary = (f'States matched {states["match"]}/{len(scope)}, '
+               f'exceptions {states["exception"]}, open {states["open"]}. '
+               f'Checks matched {decisions["match"]}/{sum(decisions.values())}.')
     page = PAGE.replace("@summary@", esc(summary)).replace("@build@", esc(args.build))
-    require(args.out.suffix.lower() == ".html" and not args.out.is_symlink(), "Нужен файл .html")
+    require(args.out.suffix.lower() == ".html" and not args.out.is_symlink(), "Choose an .html file that is not a symbolic link")
     if args.out.exists():
         with args.out.open("rb") as current:
             require(current.read(64).startswith(b"<!doctype html><!-- ios-design-awards -->"),
-                    "Укажите другое имя. Файл создан вне review.py")
+                    "Choose another file name. This file was created outside review.py")
     args.out.write_text(page + "".join(cards) + "</main></html>", encoding="utf-8")
     print(summary)
     return int(states["match"] != len(scope))
 
 
 PAGE = """<!doctype html><!-- ios-design-awards -->
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Визуальная приёмка</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual review</title>
 <style>
 body{font:16px/1.5 system-ui;color:#192035;background:#f3f5fa;margin:2vw}
 header,main{max-width:1350px;margin:auto}article{background:white;border-radius:18px;padding:2vw;margin:20px 0}
@@ -170,9 +170,9 @@ li{margin:.65em 0}li div{color:#48546c}input{vertical-align:middle}
 body:has(#hide:checked) .match{display:none}article:not(.match) h2{color:#93421b}
 .overlay{position:absolute;inset:0;opacity:var(--alpha,0);pointer-events:none}
 </style>
-<header><h1>Визуальная приёмка · @build@</h1><p>@summary@</p>
-<p>По отметкам проверяющего. Нажмите на кадр для исходного размера.</p>
-<label><input id="hide" type="checkbox"> Скрыть полностью совпавшие</label></header>
+<header><h1>Visual review · @build@</h1><p>@summary@</p>
+<p>Results reflect the reviewer's findings. Select an image to view it at full size.</p>
+<label><input id="hide" type="checkbox"> Hide matching states</label></header>
 <main>"""
 
 
@@ -185,7 +185,7 @@ def main():
     try:
         return render(parser.parse_args())
     except (ValueError, KeyError, AttributeError, TypeError, OSError) as err:
-        print(f"Ошибка данных — {err}", file=sys.stderr)
+        print(f"Invalid data — {err}", file=sys.stderr)
         return 2
 
 

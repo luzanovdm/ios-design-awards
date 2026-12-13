@@ -1,50 +1,70 @@
-# Перенос и визуальная приёмка
+# Faithful implementation and visual verification
 
-## До изменения кода
+## Before editing code
 
-1. Восстанови весь объём из исходного задания, поправок владельца, главного и вложенных планов, галерей, последней арт-директорской ревизии, покадровых спецификаций и задач. Включи уже реализованные экраны. Сопоставь число и ID с исходными каталогами, объясни каждый пропуск, дубль или замену. Если задано 174 состояния, знаменатель остаётся 174 до действительного изменения объёма.
-2. Открой изображения. Определи финальный вариант по легенде и решениям владельца. Не полагайся на положение кадра в триптихе, имя файла или дату. Отдели отвергнутый эскиз, статичный пример и настоящую цель. При противоречии используй последнюю явную поправку владельца. Не объявляй собственное предложение согласованным.
-3. Для каждого состояния сравни **исходник → цель** и перечисли все видимые изменения до чтения отчёта о готовности. Зафиксируй их отдельно от факта реализации. Запиши, что видно первым, как связаны элементы, что помещается до прокрутки. Укажи измеримые ориентиры в pt или ролях кита. Сопоставь с текущим кодом. Если цели нет, сохрани пробел в реестре и продолжай остальное. Не придумывай молча новый дизайн.
+1. Reconstruct the full scope from the brief, owner feedback, main and nested plans, galleries, latest art review, screen specifications, and tasks. Include screens already implemented. Reconcile counts and IDs with the original catalogs. Explain every omission, duplicate, or replacement. If the agreed scope is 174 states, keep that denominator until the scope actually changes.
+2. Open the images. Identify the final design from the legend and owner decisions. A frame's position in a triptych, file name, or date can mislead. Separate rejected drafts, illustrative examples, and actual targets. Resolve conflicts using the latest explicit owner correction. Keep unapproved design proposals clearly labeled.
+3. Compare **original → target** for each state before reading completion claims. List every visible change separately from its implementation status. Record the first focal point, content above the fold, semantic groups, and measurable anchors in points or design system roles. Compare with current code. When a target is missing, keep the gap visible and continue elsewhere. Avoid inventing a replacement.
 
-Если прислали одну пару кадров и просят только замечания, ответь прямо по ней. Зафиксируй сторону цели, неизвестные условия и ограничения. Не требуй сборку или полный реестр для такой рецензии. Разницу в датах и числах проверь по смыслу. Отсутствие шеврона на макете не доказывает отмену перехода.
+For a focused critique of one image pair, identify the target side, unknown conditions, and limits of the evidence. No build or full inventory is necessary. Check what differences in dates and numbers mean. A missing chevron alone does not establish that navigation was removed.
 
-Пример. На обоих кадрах есть оценка и график. В цели главное число доминирует, дополнительное заметно меньше, дата и минимум образуют одну строку, график начинается ниже, два действия видны без прокрутки. Это пять независимых проверок. Наличие числа и графика не закрывает ни одну. При крупном тексте допустим перенос с сохранением иерархии и всех значений.
+For example, both frames show an estimate and chart. In the target the primary figure dominates, the secondary figure is clearly smaller, the date and minimum share one line, the chart starts lower, and two actions appear before scrolling. These are five independent checks. Large text may require wrapping while preserving hierarchy and all values.
 
-## Реализация
+## Implementation
 
-Выполни все разрешённые изменения по плану, включая микроуровень. Переиспользуй систему проекта. Если она мешает замыслу, найди точное ограничение и совместимое системное решение. Проверь остальных потребителей. Решения по публичным контрактам, приватности и доступу согласуй по правилам проекта, группируя только необходимые вопросы. Продолжай независимые правки.
+Implement every authorized change, including fine detail. Reuse the project design system. If it prevents the intended result, identify the exact limitation and a compatible system-level fix. Check other consumers. Group necessary questions about public contracts, privacy, and access according to project rules. Continue independent work.
 
-Сохрани живые данные, расчёты, действия, права, доступность и восстановление состояния. Запрещены фон из скриншота, фиктивный график, захардкоженные данные, сокрытие функций, обрезка текста и подгонка единственной фикстуры ради совпадения. Очевидный дефект макета (наложение, нечитаемость, потеря действия) исправь минимально с сохранением замысла. Покажи отклонение и причину отдельно. Вкусовое предпочтение исполнителя не оправдывает самовольный редизайн.
+Preserve live data, calculations, actions, permissions, accessibility, and recovery. Avoid screenshot backgrounds, fake charts, hardcoded values, hidden features, clipped text, and styling tuned to a single fixture. Correct obvious mockup defects such as overlaps, illegible text, and inaccessible actions with the smallest change that preserves intent. Show each departure and explain why. Personal taste alone cannot justify a redesign.
 
-## Повторная сверка
+## Verify and repeat
 
-- Соблюдай согласованный порядок запусков. Если попросили сначала всё реализовать, закончи разрешённый объём до первого запуска. Проверь идентичность бинарника и рабочей ревизии, включая локальные изменения.
-- Получи исходник, целевой кадр и фактический снимок работающего приложения. Приведи к одному логическому масштабу без растягивания. Согласуй размер, safe areas, версию ОС, язык, тему, размер текста, роль, данные, прокрутку, фазу анимации и клавиатуру. Несопоставимые пары помечай явно.
-- Просмотри каждую тройку целиком, затем цель и факт рядом, наложением или переключением, затем детали при 1:1. Ищи старое оформление внутри нового порядка блоков. Проверь типографику, вес и базовые линии, отступы, высоты, приоритеты, границы, иконки, кадрирование, фото, цвета, материалы, тени, плотность графиков, нижний край и видимый объём контента. При сопоставимых рендерах измерь отклонения. Отдели системное время, сглаживание шрифтов и динамические данные от дефектов. Не скрывай смысловую область маской. Общий процент похожести недостаточен.
-- Воспроизведи действия, переходы, отмену, повтор, большие данные и доступные настройки. Для движения приложи запись или кадры последовательности, для поведения — наблюдение со способом повтора. Статичный кадр подтверждает только внешний вид.
-- Исправь выявленные отличия, пересними и проверь снова. После правки общего компонента заново проверь соседние экраны и все зависимые состояния. Подтверждение старой сборки не переносится автоматически. При запрете на изменения отдай список расхождений.
-- Заверши, когда пройден весь ожидаемый набор и закрыты расхождения в рамках полномочий. При реальном ограничении покажи оставшиеся ID, причину и следующий способ проверки. Не выдавай сборку, тесты, установку на iPhone, существование скриншотов или одинаковые имена View за визуальную приёмку.
+- Respect the agreed launch order. If asked to finish implementation first, complete the authorized changes before launching. Verify that the binary reflects the working revision, including local edits.
+- Collect the original, target, and actual screenshot from the running app. Use equal logical scale without stretching. Match dimensions, safe areas, OS version, language, theme, text size, role, data, scroll position, animation phase, and keyboard. Label incomparable pairs.
+- Review each complete set, then compare the target and actual screen side by side, by overlay or toggling, and at 1:1. Look for old styles inside rearranged blocks. Check typography, weight, baselines, spacing, heights, priorities, edges, icons, cropping, photos, color, materials, shadows, chart density, the bottom edge, and content visible before scrolling. Measure deviations when renders are comparable. Separate system time, font smoothing, and dynamic data from defects. Never mask meaningful content. A similarity percentage cannot establish acceptance.
+- Exercise actions, transitions, cancellation, retry, large datasets, and accessibility settings. Supply a recording or sequence for motion and reproducible observations for behavior. A still image verifies only appearance.
+- Correct differences, recapture, and compare again. After changing a shared component, recheck neighboring screens and all affected states. Reassess prior findings against the new build. For review-only requests, return the differences without edits.
+- Finish when the full expected set has been examined and authorized discrepancies resolved. For a real limitation, list open IDs, why they remain open, and how to verify them. A successful build, tests, installation on an iPhone, screenshots alone, or matching view names cannot establish visual fidelity.
 
-## Реестр доказательств
+## Evidence register
 
-Используй существующий эквивалентный механизм проекта либо [review.py](../scripts/review.py) с Python 3.9+. Он создаёт локальную галерею из двух независимых файлов и выявляет пропуски. Не используй снимок из исходной галереи или макет вместо нового кадра приложения. Для нового реестра подготовь **scope.json** до реализации из полного каталога целей. Сохрани исходный набор и версию, при пересмотре добавляй явную историю замен. Пример одного состояния:
-
-```json
-[{"id":"summary.default","name":"Сводка · обычный текст","before":"before.png","target":"target.png","checks":{"main":"Главная оценка доминирует","period":"Период и минимум собраны в одну строку"}}]
-```
-
-**review.json** заполняй только по фактам. Начни с `{}`. Пути к файлам относительны соответствующему JSON. Для галереи используй отдельные PNG полного экрана, выведенные из актуальных макетов. Позднее добавь наблюдения:
+Use the project's equivalent tooling or [review.py](../scripts/review.py) with Python 3.9+. It builds a local gallery from two independent files and identifies gaps. Each actual screenshot must come from the running implementation. Prepare **scope.json** before implementation from the complete target inventory. Retain the initial set and version, and document replacements. Here is one state.
 
 ```json
-{"summary.default":{"build":"abc123+local7","actual":"screens/summary.png","checks":{"main":{"status":"match","note":"Проверены роль заголовка, масштаб и начало графика"},"period":{"status":"diff","note":"Подпись осталась двухстрочной при тех же данных"}}}}
+[
+  {
+    "id": "summary.default",
+    "name": "Summary · default text size",
+    "before": "before.png",
+    "target": "target.png",
+    "checks": {
+      "main": "The primary estimate dominates the screen",
+      "period": "The date and minimum share one line"
+    }
+  }
+]
 ```
 
-Статусы каждого решения: `match` — совпало на кадре, `code` — исправлено в коде, нужен кадр, `diff` — расходится, `decision` — требуется решение, `exception` — обоснованное отклонение, `open` — не проверено. Для переходов и действий добавь к проверке в scope объект вида `{"text":"Возврат сохраняет выбор","evidence":true}` вместо строки, а к результату — `"proof":"return.mov"` или ссылку на локальный протокол. Отклонения учитывай отдельно от совпадений.
+Start **review.json** with `{}` and enter observations as you verify them. Resolve paths relative to the JSON file that contains them. Export separate full-screen PNGs for the current targets. A partially verified result might look like this.
+
+```json
+{
+  "summary.default": {
+    "build": "abc123+local7",
+    "actual": "screens/summary.png",
+    "checks": {
+      "main": {"status": "match", "note": "Verified type role, scale, and chart position"},
+      "period": {"status": "diff", "note": "The caption still wraps with identical data"}
+    }
+  }
+}
+```
+
+Use `match` for a verified match, `code` for a code change awaiting a screenshot, `diff` for a mismatch, `decision` for an unresolved choice, `exception` for a justified deviation, and `open` for an unchecked item. To require evidence of a transition or action, replace the check string in scope with an object such as `{"text":"Returning preserves the selection","evidence":true}`. Add `"proof":"return.mov"` or a path to a local observation log to that check's result. Count exceptions separately from matches.
 
 ```sh
 python3 /path/to/ios-design-awards/scripts/review.py scope.json review.json --build abc123+local7 --out review.html
 ```
 
-Возьми путь скрипта относительно каталога навыка. Укажи идентификатор проверяемой сборки, меняй его при изменении кода. Код выхода 0 означает полный комплект отметок о совпадении, 1 — открытые пункты или отклонения, 2 — ошибка данных. Скрипт проверяет комплектность. Он не устанавливает сходство, достоверность ревизии или полноту исходного каталога. Просмотри кадры самостоятельно. Если нет исходника, пометь это и сравни цель с фактом, сохраняя ограничения.
+Use the script under the installed skill directory. Set the build identifier to the version under review and change it when code changes. Exit code 0 means all checks have matching records, 1 means open items or exceptions, and 2 means invalid data. The script checks completeness. The reviewer must verify visual similarity, build provenance, and the original inventory. If the original is missing, flag that gap and compare the target with the actual image.
 
-В финале укажи версию и среду, отдельно количество изменённых, просмотренных, совпавших, отклонённых и открытых состояний, объём проверок решений внутри них, ссылки на сравнения, причины отклонений, доступность и оставшиеся проверки на устройстве перед релизом.
+Report version and environment, counts of changed, reviewed, matched, divergent, and open states, individual check coverage, comparison links, reasons for exceptions, accessibility findings, and remaining checks on physical devices before release.

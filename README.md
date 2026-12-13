@@ -1,14 +1,14 @@
 # iOS Design Awards
 
-An independent design review skill for Codex and Claude Code. It covers UX audits, art direction, SwiftUI and UIKit implementation, and visual verification against mockups. Instructions are in Russian.
+A design review skill for Codex and Claude Code. Audit an iOS app, explore design alternatives, implement approved mockups in SwiftUI or UIKit, and verify each state in the running app.
 
-Как проверить, что из макета в приложение перешли все визуальные решения? Например, на обоих экранах есть сумма и график. В макете сумма заметно крупнее, подпись занимает одну строку, а до прокрутки видны два действия. Навык разбирает каждое из этих отличий и помогает проверить его на снимке работающего приложения.
+Suppose the mockup and the app both show a balance and a chart. In the mockup, the balance dominates the screen, its caption fits on one line, and two actions are visible before scrolling. The skill tracks each of those decisions separately so you can see exactly what survived implementation.
 
-Это независимый проект. Apple Design Awards служит ориентиром для сравнения. Оценки отражают мнение проверяющего.
+This independent project uses the Apple Design Awards as a design reference. Scores reflect the reviewer's judgment. Apple has no role in the assessment.
 
-## Установка
+## Install
 
-На macOS клонируйте репозиторий и выполните блок для своего агента. Если используете обоих, можно выполнить оба блока. Команды предполагают, что одноимённый навык ещё не установлен.
+On macOS, clone the repository and run the block for each agent you use. These commands assume you have no existing skill with the same name.
 
 ```sh
 git clone https://github.com/luzanovdm/ios-design-awards.git
@@ -23,30 +23,30 @@ mkdir -p "$HOME/.claude/skills"
 ln -s "$PWD/skills/ios-design-awards" "$HOME/.claude/skills/ios-design-awards"
 ```
 
-Откройте новую сессию в проекте приложения. В Codex используйте `$ios-design-awards`, в Claude Code — `/ios-design-awards`. Для обновления достаточно выполнить `git pull --ff-only` в каталоге этого репозитория.
+Start a new session in your app project. Use `$ios-design-awards` in Codex or `/ios-design-awards` in Claude Code. To update the skill, run `git pull --ff-only` in this repository.
 
-## Примеры запросов
+## Example prompts
 
-**Аудит**
+**Audit**
 
-> $ios-design-awards Проведи полный аудит iOS-приложения. Разрешаю один симулятор и локальную Debug-сборку при необходимости. Используй тестовые данные. Подготовь 10 системных и 20 точечных рекомендаций. Код не меняй.
+> $ios-design-awards Audit the entire iOS app. You may use one iOS Simulator and build a local Debug version if needed. Use test data. Give me 10 product-wide recommendations and 20 specific fixes. Leave the app code unchanged.
 
-**Дизайн-план**
+**Design plan**
 
-> $ios-design-awards Пересмотри рекомендации аудита. Подготовь полноразмерные макеты и прототип главного взаимодействия. Сравни каждый экран с исходником и доработай слабые места. Реализацию пока не начинай.
+> $ios-design-awards Reconsider the audit recommendations together. Create full-size mockups and prototype the main interaction. Compare each screen with the original and refine weak spots. Stop before implementation.
 
-**Реализация**
+**Implementation**
 
-> $ios-design-awards Реализуй согласованный план в приложении. Сверь каждый экран и состояние с последними макетами, исправь расхождения и покажи повторное сравнение.
+> $ios-design-awards Implement the approved plan. Compare every screen and state with the final mockups, fix discrepancies, and show the updated comparisons.
 
-**Только сверка**
+**Verification only**
 
-> $ios-design-awards Сопоставь макеты с реализацией. Покажи, что потерялось при переносе, и перечисли неподтверждённые состояния. Без правок кода.
+> $ios-design-awards Compare the implementation with the mockups. Show which design decisions were lost and list any states you couldn't verify. Leave the code unchanged.
 
-## Как устроена проверка
+## How verification works
 
-[Навык](skills/ios-design-awards/SKILL.md) связывает [аудит](skills/ios-design-awards/references/audit.md), [проектирование](skills/ios-design-awards/references/design.md) и [приёмку](skills/ios-design-awards/references/transfer.md). Для визуального прохода нужен доступ к приложению на Mac с Xcode и iOS Simulator. Для рецензии по готовым кадрам достаточно самих материалов.
+The [skill](skills/ios-design-awards/SKILL.md) connects the [audit](skills/ios-design-awards/references/audit.md), [design plan](skills/ios-design-awards/references/design.md), and [implementation review](skills/ios-design-awards/references/transfer.md). A live walkthrough requires the app, Xcode, and iOS Simulator on a Mac. You can also request a focused critique of existing screenshots.
 
-Локальный [генератор галереи](skills/ios-design-awards/scripts/review.py) работает на Python 3.9+ без сторонних пакетов. Он сопоставляет список ожидаемых состояний с отметками проверяющего и показывает пропуски. Визуальное сходство оценивает проверяющий. [Примеры входных файлов и команда запуска](skills/ios-design-awards/references/transfer.md#реестр-доказательств) приведены в инструкции по приёмке.
+The [local gallery generator](skills/ios-design-awards/scripts/review.py) uses Python 3.9+ and the standard library. It compares the expected inventory with the reviewer's findings and flags missing evidence. The reviewer judges visual fidelity. See [the evidence register](skills/ios-design-awards/references/transfer.md#evidence-register) for sample inputs and the command to run.
 
-Храните снимки, тестовые данные и отчёты вне публичного репозитория навыка.
+Keep screenshots, test data, and reports outside this public skill repository.
