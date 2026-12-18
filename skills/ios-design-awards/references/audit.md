@@ -27,6 +27,7 @@ Capture the full screen for each meaningful state. Inspect the images at native 
 Review the whole screen, each component, then neighboring states. What stands out in one second? What fits before scrolling? Look for unnecessary labels, abrupt backgrounds at safe areas, missing photos, and excessive containers. What changes with different data? Which patterns feel carried over from the web? What could disappear without losing meaning? Separate documented guidance, observed defects, taste, and testable hypotheses.
 
 - **Attention budget.** For each state, name the primary action. Count elements that demand attention at once: accent fills, color highlights, badges, motion, carousels, autoplay. More than two is a finding. If you cannot name the primary action, the task is unclear; resolve the task before polishing.
+- **Core loop.** Count steps to the first useful result from launch and from a notification, and check one-handed reach. Give every decision a default that serves the user. Make every empty, end, and error state offer a useful next step or a clear finish. Review triggers, rewards, and retention with habit-loop-review if it is installed.
 - **Novelty budget.** List custom navigation, controls, gestures, and visual treatments. For each, state what it does for the user. Keep it on the signature surface or where it clearly beats the platform convention. Otherwise propose the standard. Users learn the platform elsewhere; a custom back button or tab bar costs them that knowledge.
 
 ## Deliverables in design-audit/
