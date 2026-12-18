@@ -29,7 +29,7 @@ Start a new session in your app project. Use `$ios-design-awards` in Codex or `/
 
 **Audit**
 
-> $ios-design-awards Audit the entire iOS app. You may use one iOS Simulator and build a local Debug version if needed. Use test data. Give me 10 product-wide recommendations and 20 specific fixes. Leave the app code unchanged.
+> $ios-design-awards Audit the entire iOS app. You may use one iOS Simulator and build a local Debug version if needed. Use test data. Give me up to 10 product-wide recommendations and up to 20 specific fixes, ranked by impact. Leave the app code unchanged.
 
 **Design plan**
 

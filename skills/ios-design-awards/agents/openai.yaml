@@ -1,4 +1,4 @@
 interface:
   display_name: "iOS Design Awards"
   short_description: "Audit iOS UX, design mockups, and verify every state"
-  default_prompt: "Use $ios-design-awards to audit the iOS app. Use one simulator and a local Debug build if needed. Give me 10 product-wide recommendations and 20 specific fixes. Leave the app code unchanged."
+  default_prompt: "Use $ios-design-awards to audit the iOS app. Use one simulator and a local Debug build if needed. Give me up to 10 product-wide recommendations and up to 20 specific fixes. Leave the app code unchanged."

@@ -5,11 +5,11 @@ description: "Review iOS design and UX against Apple Design Awards finalists. Us
 
 # iOS Design Awards
 
-Complete the stage the user requested. Write in English unless the user requests another language. Preserve the product's identity. Judge task completion, composition, and execution separately. If a local usability fix weakens the screen as a whole, explore another solution.
+Complete the stage the user requested. Write in English unless the user requests another language. Preserve the product's identity. Judge task completion, composition, and execution separately, in that order: a defect in function, data, or trust outranks a visual one. Spend originality on one signature surface that grows from the product's main action, and use platform conventions and shared components everywhere else. If a local usability fix weakens the screen as a whole, explore another solution.
 
 ## Choose the stage from the latest request in context
 
-- **Audit** by default. Read [audit.md](references/audit.md). Explore the app and deliver visual evidence, 10 product-wide recommendations, and 20 specific fixes. Leave app code unchanged.
+- **Audit** by default. Read [audit.md](references/audit.md). Explore the app and deliver visual evidence, up to 10 product-wide recommendations, and up to 20 specific fixes. Leave app code unchanged.
 - **Design plan and mockups** for requests to develop an audit, refine details, or review the work as an art director. Read [design.md](references/design.md). Improve the actual designs and prototypes. Leave app code unchanged.
 - **Implementation and verification**. Read [transfer.md](references/transfer.md). Implement only when asked. Carry over every approved decision in scope, including visual polish. For a comparison alone, report findings without edits. For a request to compare and fix, repeat the comparison after corrections.
 - **Full cycle** when explicitly requested. Follow all three guides in sequence and continue through the authorized stages. If the request is only for a prompt or handoff, provide just that.
@@ -30,9 +30,9 @@ When resuming, recover the original brief, subsequent corrections, permissions, 
 Track coverage by **screen and state**, including nested surfaces. Verify each individual design decision within that state.
 
 - Before drawing conclusions, reconcile routes, tabs, data and permission branches, modals, editors, details, widgets, component states, prototypes, and plans. Check for gaps in both directions. Top-level navigation and galleries can both omit screens.
-- Assign a stable ID to each state. Record reproduction steps, role, data, settings, capabilities to preserve, original, target, and evidence. One mockup can contain several states, and one state can have several revisions. Link the beginning, middle, and end of a transition.
+- Assign a stable ID to each state. Record reproduction steps, role, data, settings, the one primary action, capabilities to preserve, original, target, and evidence. One mockup can contain several states, and one state can have several revisions. Link the beginning, middle, and end of a transition.
 - Cover meaningful variations in the product contract. Consider first and repeat visits, empty, single, typical and maximum counts, long values, duplicate names, media present or absent, loading, errors, retries, missing permissions, cancellation, return, lost connectivity, and input recovery. Distinguish zero, unknown, and unavailable. Skip combinations that cannot affect the result.
 - Give every module equal scrutiny. Keep inaccessible states in the inventory with reasons and reproduction paths. Report discovered, observed, designed, implemented, and verified counts separately. Duplicate captures never increase coverage. Keep hard cases in the denominator.
 - When handing off, include the original request, current scope, inventory and final frame links, rejected alternatives, decisions, constraints, permissions and their scope, environment, actual revision, open questions, and next action. Recheck the environment. Keep one writer per branch.
 
-Report the requested outcome, the most informative comparisons, coverage as counts out of totals, unresolved differences, and checks needed before release. Distinguish live observations, source-code findings, and hypotheses.
+Report the requested outcome, the most informative comparisons, coverage as counts out of totals, unresolved differences, and checks needed before release. Distinguish user evidence, live observations, source-code findings, and hypotheses. Scores and recommendations are expert judgment: tie each hypothesis to the metric it should move and the test that would confirm it.
