@@ -1,6 +1,6 @@
 # iOS Design Awards
 
-A design review skill for Codex and Claude Code. Audit an iOS app, explore design alternatives, implement approved mockups in SwiftUI or UIKit, and verify each state in the running app.
+A design review skill for AI coding agents that support SKILL.md. Audit an iOS app, explore design alternatives, implement approved mockups in SwiftUI or UIKit, and verify each state in the running app.
 
 Suppose the mockup and the app both show a balance and a chart. In the mockup, the balance dominates the screen, its caption fits on one line, and two actions are visible before scrolling. The skill tracks each of those decisions separately so you can see exactly what survived implementation.
 
@@ -8,7 +8,7 @@ This independent project uses the Apple Design Awards as a design reference. Sco
 
 ## Install
 
-On macOS, clone the repository and run the block for each agent you use. These commands assume you have no existing skill with the same name.
+On macOS, clone the repository and link the skill folder into the skills directory of your agent. The examples below are for Codex and Claude Code; other agents that read SKILL.md work the same way. These commands assume you have no existing skill with the same name.
 
 ```sh
 git clone https://github.com/luzanovdm/ios-design-awards.git
@@ -23,7 +23,7 @@ mkdir -p "$HOME/.claude/skills"
 ln -s "$PWD/skills/ios-design-awards" "$HOME/.claude/skills/ios-design-awards"
 ```
 
-Start a new session in your app project. Use `$ios-design-awards` in Codex or `/ios-design-awards` in Claude Code. To update the skill, run `git pull --ff-only` in this repository.
+Start a new session in your app project. Call the skill by name, for example `$ios-design-awards` in Codex or `/ios-design-awards` in Claude Code. To update the skill, run `git pull --ff-only` in this repository.
 
 ## Example prompts
 
